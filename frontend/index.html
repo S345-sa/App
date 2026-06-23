@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>محوّل المستندات للذكاء الاصطناعي</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <h1>محوّل المستندات للذكاء الاصطناعي</h1>
+      <p class="sub">
+        ارفع مستندًا كبيرًا (PDF، Markdown، HTML، Word…) واكتب اسم النموذج الذي تستخدمه.
+        سيبحث التطبيق عن الصيغة الأنسب لذلك النموذج، ولن يحوّل الملف إن كان أصلًا بالصيغة المثالية.
+      </p>
+      <p id="capability" class="capability"></p>
+    </header>
+
+    <section class="card">
+      <form id="form">
+        <label class="field">
+          <span class="label">١. الملف المراد تحويله</span>
+          <div id="drop" class="drop">
+            <input type="file" id="file" name="file" required>
+            <span id="fileLabel" class="drop-text">اسحب الملف هنا أو انقر للاختيار</span>
+          </div>
+        </label>
+
+        <label class="field">
+          <span class="label">٢. اسم نموذج الذكاء الاصطناعي</span>
+          <input type="text" id="model" name="model" required
+                 placeholder="مثال: اكتب اسم النموذج الذي تستخدمه" autocomplete="off">
+          <span class="hint">لا توجد قائمة جاهزة — اكتب أي نموذج وسيبحث التطبيق عنه.</span>
+        </label>
+
+        <details class="advanced">
+          <summary>خيارات متقدمة</summary>
+          <label class="field">
+            <span class="label">صيغة إخراج محددة (اختياري)</span>
+            <select id="target" name="target">
+              <option value="">دع التطبيق يختار الأنسب للنموذج</option>
+            </select>
+          </label>
+        </details>
+
+        <button type="submit" id="submit" class="btn">حلّل وحوّل</button>
+      </form>
+    </section>
+
+    <section id="result" class="card result hidden">
+      <div id="banner" class="banner"></div>
+      <p id="message" class="message"></p>
+
+      <div class="grid">
+        <div class="stat">
+          <span class="stat-key">صيغة الملف المكتشفة</span>
+          <span id="detected" class="stat-val">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">الأنسب للنموذج</span>
+          <span id="best" class="stat-val">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">مصدر المعلومة</span>
+          <span id="source" class="stat-val">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-key">ثقة البحث</span>
+          <span id="confidence" class="stat-val">—</span>
+        </div>
+      </div>
+
+      <div class="reasoning">
+        <span class="stat-key">لماذا؟</span>
+        <p id="reasoning"></p>
+      </div>
+
+      <a id="download" class="btn download hidden" download>تنزيل الملف المحوّل</a>
+
+      <details id="notesBox" class="notes hidden">
+        <summary>ملاحظات تقنية</summary>
+        <ul id="notes"></ul>
+      </details>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

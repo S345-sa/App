@@ -1,0 +1,25 @@
+# --- core runtime ---
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+
+# --- model research (Claude API) ---
+anthropic>=0.40
+
+# --- document extraction ---
+pymupdf>=1.24            # PDF reading
+markdownify>=0.11        # HTML -> Markdown
+markdown>=3.5            # Markdown -> HTML
+beautifulsoup4>=4.12     # HTML -> text
+mammoth>=1.6             # DOCX -> Markdown
+
+# --- optional extractors / renderers (app degrades gracefully without them) ---
+# pymupdf4llm>=0.0.17    # richer PDF -> Markdown
+# ebooklib>=0.18         # EPUB parsing
+# striprtf>=0.0.26       # RTF parsing
+# weasyprint>=61         # Markdown/HTML -> PDF (preferred)
+# xhtml2pdf>=0.2.15      # Markdown/HTML -> PDF (lighter fallback)
+
+# --- tests ---
+pytest>=8.0
+httpx>=0.27              # FastAPI TestClient
